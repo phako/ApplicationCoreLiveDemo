@@ -1,0 +1,305 @@
+{
+  "mapFormatVersion": "1.0",
+  "metadata": {
+    "mapfileRevision": "2.6.0-16-g1c89467c",
+    "channelGroup": "pcie"
+  },
+  "interruptHandler": {
+    "0": {
+      "INTC": {"path": "APP", "version": 1},
+      "subhandler": {
+        "1": {
+          "INTC": {"path": "APP.DAQ", "version": 1}
+        }
+      }
+    },
+    "15": {
+      "INTC": {"path": "BSP", "version": 1},
+      "subhandler": {
+        "0": {
+          "INTC": {"path": "BSP.FCM", "version": 1}
+        },
+        "1": {
+          "INTC": {"path": "BSP.RTM", "version": 1}
+        }
+      }
+    }
+  },
+  "addressSpace": {
+    "BSP": {
+      "address": {"channel": 0, "type": "IO", "offset": "0x00000000"},
+      "children": {
+        "ID": {
+          "description": "BSP identification number [br]\n0x008D0001 -> Default Configuration with 125 MHz ADC Clocks [br]\n0x008D0002 -> XFEL Configuration with 81.25 MHz ADC Clocks",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {"offset": "0x00000000"}
+        },
+        "PRJ_VERSION": {
+          "description": "Project version number",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {"offset": "0x0000000c"},
+          "children": {
+            "changes": {
+              "description": "",
+              "representation": {"width": 8}
+            },
+            "patch": {
+              "description": "",
+              "representation": {"bitShift": 8, "width": 8}
+            },
+            "minor": {
+              "description": "",
+              "representation": {"bitShift": 16, "width": 8}
+            },
+            "major": {
+              "description": "",
+              "representation": {"bitShift": 24, "width": 8}
+            }
+          }
+        },
+        "RESET_N": {
+          "description": "Resets board and application. Active low (set to 1 for normal operation).",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x0000001c"},
+          "access": "RW",
+          "representation": {"width": 1}
+        },
+        "CLK_MUX": {
+          "description": "Set clock muxes, direct to muxes IO [br]\n[0] - MUXA[br]\n[1] - MUXB[br]\n[2] - MUXC[br]\n[3] - MUXD[br]\n[4] - MUXE[br]\n[5] - MUXDAC",
+          "bytesPerElement": 4,
+          "numberOfElements": 6,
+          "address": {"offset": "0x00000020"},
+          "access": "RW",
+          "representation": {"width": 2}
+        },
+        "CLK_FREQ": {
+          "description": "Provides the frequency of clocks in Hz in reference to 125MHz crystal[br]\n[0] - AXI4-Lite Clock for BSP [br]\n[1] - Output of the AD9510 (CLK05) [br]\n[2] - Output of the AD9510 (CLK69) [br]\n[3] - DAC Clock",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {"offset": "0x00000040"}
+        },
+        "MGT_PLL_CONTROL": {
+          "description": "MGT reference clock PLL control register [br]\n0: start PLL configuration at rising edge [br]\n1: reset PLL fsm at rising edge [br]\n2: clear PLL interrupt at rising edge [br]\nNote: One-Hot (or all '0') entry should be used for this register",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x000000cc"},
+          "access": "RW",
+          "representation": {"width": 3}
+        },
+        "MGT_PLL_STATUS": {
+          "description": "MGT reference clock PLL status register [br]\n0: active high indicator for PLL configuration DONE [br]\n1: active high indicator for PLL I2C interface BUSY [br]\n2: active high indicator for sticky PLL interrupt",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x000000d0"},
+          "representation": {"width": 3}
+        },
+        "FCM": {
+          "address": {"offset": "0x00010000"},
+          "children": {
+            "WRITE_BUF": {
+              "description": "Write to EEPROM buffer. Programmer script uses this buffer to write to EEPROM. EEPROM commands and data.",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {"offset": "0x00010000"}
+            },
+            "READ_BUF": {
+              "description": "Read from EEPROM buffer. Programmer script uses this buffer to read from EEPROM. EEPROM commands and data.",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {"offset": "0x00011000"}
+            },
+            "ISR": {
+              "description": "Interrupt Status Register",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x00012078"},
+              "access": "RW",
+              "representation": {"width": 8}
+            },
+            "IER": {
+              "description": "Interrupt Enable Register",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x0001207c"},
+              "access": "RW",
+              "representation": {"width": 1}
+            }
+          }
+        },
+        "RTM": {
+          "description": "RTM DWC10 Module",
+          "address": {"offset": "0x00012080"},
+          "children": {
+            "ADC_LO": {
+              "triggeredByInterrupt": [0],
+              "description": "LO power detector readout.[br]\nReading this register initiates new conversion.",
+              "bytesPerElement": 4,
+              "address": {"offset": "0x0001209c"},
+              "representation": {"width": 25, "isSigned": true}
+            },
+            "ADC_TEMP": {
+              "description": "LO power detector temperature readout.[br]\nReading this register initiates new conversion.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {"offset": "0x000120a0"},
+              "representation": {"width": 25, "isSigned": true}
+            },
+            "ISR": {
+              "description": "Interrupt Status Register",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x00012088"},
+              "children": {
+                "att_done": {
+                  "description": "Attenuator I2C done interrupt",
+                  "representation": {"width": 1}
+                },
+                "att_error": {
+                  "description": "Attenuator I2C error interrupt",
+                  "representation": {"bitShift": 1, "width": 1}
+                }
+              },
+              "representation": {"width": 8}
+            },
+            "IER": {
+              "description": "Interrupt Enable Register",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x0001208c"},
+              "children": {
+                "att_done": {
+                  "description": "Enable Attenuator I2C done trigger",
+                  "representation": {"width": 1}
+                },
+                "att_error": {
+                  "description": "Enable Attenuator I2C error trigger",
+                  "representation": {"bitShift": 1, "width": 1}
+                }
+              }
+            }
+          }
+        },
+        "ISR": {
+          "description": "Interrupt Status Register",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x000120d8"},
+          "children": {
+            "fcm": {
+              "description": "FCM Module Trigger",
+              "representation": {"width": 1}
+            },
+            "rtm": {
+              "description": "RTM Module Trigger",
+              "representation": {"bitShift": 1, "width": 1}
+            }
+          },
+          "representation": {"width": 8}
+        },
+        "IER": {
+          "description": "Interrupt Enable Register",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x000120dc"},
+          "children": {
+            "fcm": {
+              "description": "FCM Module Trigger Enable",
+              "representation": {"width": 1}
+            },
+            "rtm": {
+              "description": "RTM Module Trigger Enable",
+              "representation": {"bitShift": 1, "width": 1}
+            }
+          }
+        }
+      }
+    },
+    "APP": {
+      "description": "Registers on application",
+      "address": {"channel": 0, "type": "IO", "offset": "0x00800000"},
+      "children": {
+        "ISR": {
+          "description": "Interrupt Status Register",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x00800008"},
+          "children": {
+            "trigger": {
+              "description": "Report maint trigger intr.",
+              "representation": {"width": 1}
+            },
+            "daq": {
+              "description": "Report daq intr",
+              "representation": {"bitShift": 1, "width": 1}
+            }
+          },
+          "representation": {"width": 8}
+        },
+        "IER": {
+          "description": "Interrupt Enable Register.",
+          "bytesPerElement": 1,
+          "address": {"offset": "0x0080000c"},
+          "children": {
+            "trigger": {
+              "description": "Enable main trigger intr.",
+              "representation": {"width": 1}
+            },
+            "daq": {
+              "description": "Enable DAQ module intr.",
+              "representation": {"bitShift": 1, "width": 1}
+            }
+          }
+        },
+        "AREA_DAC_I": {
+          "numberOfElements": 1024,
+          "bytesPerElement": 4,
+          "address": {"offset": "0x00801000"},
+          "representation": {"isSigned": true}
+        },
+        "AREA_DAC_Q": {
+          "numberOfElements": 1024,
+          "bytesPerElement": 4,
+          "address": {"offset": "0x00802000"},
+          "representation": {"isSigned": true}
+        },
+        "DAQ": {
+          "description": "Address Map for the DAQ module",
+          "address": {"offset": "0x00804000"},
+          "children": {
+            "ISR": {
+              "description": "Interrupt Status Register.",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x00804008"},
+              "children": {
+                "start": {
+                  "description": "Report DAQ region write start.",
+                  "representation": {"width": 1}
+                },
+                "done": {
+                  "description": "Report DAQ region write done.",
+                  "representation": {"bitShift": 1, "width": 1}
+                }
+              },
+              "representation": {"width": 8}
+            },
+            "IER": {
+              "description": "Interrupt Enable Register.",
+              "bytesPerElement": 1,
+              "address": {"offset": "0x0080400c"},
+              "children": {
+                "start": {
+                  "description": "Enable write start irq.",
+                  "representation": {"width": 1}
+                },
+                "done": {
+                  "description": "Enable write done irq.",
+                  "representation": {"bitShift": 1, "width": 1}
+                }
+              }
+            },
+            "DONE": {
+              "description": "DAQ region write done interrupt",
+              "triggeredByInterrupt": "APP.DAQ.ISR.done",
+              "representation": {"type": "void"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

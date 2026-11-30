@@ -1,3 +1,3 @@
-MyAMC       (sharedMemoryDummy:xdma/slot6?map=demo.mapp)
+MyAMC       (sharedMemoryDummy:xdma/slot6?map=demo.jmap)
 
 MyAMClmap   (logicalNameMap?map=amc.xlmap)

@@ -1,5 +1,24 @@
 <logicalNameMap>
 
+<!--
+  <module name="Version">
+    <module name="Firmware">
+      <redirectedRegister name="major">
+        <targetDevice>MyAMC</targetDevice>
+        <targetRegister>BSP.PRJ_VERSION.major</targetRegister>
+      </redirectedRegister>
+      <redirectedRegister name="minor">
+        <targetDevice>MyAMC</targetDevice>
+        <targetRegister>BSP.PRJ_VERSION.minor</targetRegister>
+      </redirectedRegister>
+      <redirectedRegister name="patch">
+        <targetDevice>MyAMC</targetDevice>
+        <targetRegister>BSP.PRJ_VERSION.patch</targetRegister>
+      </redirectedRegister>
+    </module>
+  </module>
+  -->
+
   <module name="Clocks">
 
     <redirectedRegister name="mux">
@@ -58,7 +77,7 @@
 
   <redirectedRegister name="temperature">
     <targetDevice>MyAMC</targetDevice>
-    <targetRegister>RTM.ADC_TEMP</targetRegister>
+    <targetRegister>BSP.RTM.ADC_TEMP</targetRegister>
     <plugin name="math">
       <!-- exprtk math library: https://www.partow.net/programming/exprtk/index.html -->
       <parameter name="formula">
@@ -72,12 +91,12 @@
 
   <redirectedRegister name="LO">
     <targetDevice>MyAMC</targetDevice>
-    <targetRegister>RTM.ADC_LO</targetRegister>
+    <targetRegister>BSP.RTM.ADC_LO</targetRegister>
   </redirectedRegister>
 
   <redirectedRegister name="interrupt">
     <targetDevice>MyAMC</targetDevice>
-    <targetRegister>APP.ISR.DAQ</targetRegister>
+    <targetRegister>APP.DAQ.DONE</targetRegister>
   </redirectedRegister>
 
   <module name="DacTable">

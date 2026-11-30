@@ -1,0 +1,1867 @@
+{
+  "mapFormatVersion": "1.0",
+  "metadata": {
+    "mapfileRevision": "2.6.0-16-g1c89467c",
+    "channelGroup": "pcie"
+  },
+  "interruptHandler": {
+    "0": {
+      "INTC": {
+        "path": "APP",
+        "version": 1
+      },
+      "subhandler": {
+        "1": {
+          "INTC": {
+            "path": "APP.DAQ",
+            "version": 1
+          }
+        }
+      }
+    },
+    "1": {
+      "INTC": {
+        "path": "APP.TIMING",
+        "version": 1
+      }
+    },
+    "15": {
+      "INTC": {
+        "path": "BSP",
+        "version": 1
+      },
+      "subhandler": {
+        "0": {
+          "INTC": {
+            "path": "BSP.FCM",
+            "version": 1
+          }
+        },
+        "1": {
+          "INTC": {
+            "path": "BSP.RTM",
+            "version": 1
+          }
+        }
+      }
+    }
+  },
+  "addressSpace": {
+    "BSP": {
+      "address": {
+        "channel": 0,
+        "type": "IO",
+        "offset": "0x00000000"
+      },
+      "children": {
+        "ID": {
+          "description": "BSP identification number [br]\n0x008D0001 -> Default Configuration with 125 MHz ADC Clocks [br]\n0x008D0002 -> XFEL Configuration with 81.25 MHz ADC Clocks",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000000"
+          }
+        },
+        "VERSION": {
+          "description": "Version of bsp_sis8300ku module",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000004"
+          },
+          "children": {
+            "changes": {
+              "description": "",
+              "representation": {
+                "width": 8
+              }
+            },
+            "patch": {
+              "description": "",
+              "representation": {
+                "bitShift": 8,
+                "width": 8
+              }
+            },
+            "minor": {
+              "description": "",
+              "representation": {
+                "bitShift": 16,
+                "width": 8
+              }
+            },
+            "major": {
+              "description": "",
+              "representation": {
+                "bitShift": 24,
+                "width": 8
+              }
+            }
+          }
+        },
+        "PRJ_ID": {
+          "description": "Project identification number",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000008"
+          }
+        },
+        "PRJ_VERSION": {
+          "description": "Project version number",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x0000000c"
+          },
+          "children": {
+            "changes": {
+              "description": "",
+              "representation": {
+                "width": 8
+              }
+            },
+            "patch": {
+              "description": "",
+              "representation": {
+                "bitShift": 8,
+                "width": 8
+              }
+            },
+            "minor": {
+              "description": "",
+              "representation": {
+                "bitShift": 16,
+                "width": 8
+              }
+            },
+            "major": {
+              "description": "",
+              "representation": {
+                "bitShift": 24,
+                "width": 8
+              }
+            }
+          }
+        },
+        "PRJ_SHASUM": {
+          "description": "Project repository checksum",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000010"
+          }
+        },
+        "PRJ_TIMESTAMP": {
+          "description": "Project compilation UNIX timestamp",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000014"
+          }
+        },
+        "SCRATCH": {
+          "description": "Scratch register for test purposes",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000018"
+          },
+          "access": "RW"
+        },
+        "RESET_N": {
+          "description": "Resets board and application. Active low (set to 1 for normal operation).",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0000001c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "CLK_MUX": {
+          "description": "Set clock muxes, direct to muxes IO [br]\n[0] - MUXA[br]\n[1] - MUXB[br]\n[2] - MUXC[br]\n[3] - MUXD[br]\n[4] - MUXE[br]\n[5] - MUXDAC",
+          "bytesPerElement": 4,
+          "numberOfElements": 6,
+          "address": {
+            "offset": "0x00000020"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 2
+          }
+        },
+        "CLK_SEL": {
+          "description": "select clock source for application part (frequency of the generated clock depends on CON_EXT_FREQ)[br]\n0 - Application clock generated by 125 MHz onboard crystal[br]\n1 - Application clock generated by CLK05 signal (output of AD9510 PLL)[br]\n(If there is a clock error this register will not effect the clock source for application part. (It will be automatically switched to on board crystal)",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000038"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "CLK_RST": {
+          "description": "Drives the function pin of the both AD9510 PLLs on board.+ The functionality of this pin can be changed by configuration of the PLL.",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0000003c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "CLK_FREQ": {
+          "description": "Provides the frequency of clocks in Hz in reference to 125MHz crystal[br]\n[0] - AXI4-Lite Clock for BSP [br]\n[1] - Output of the AD9510 (CLK05) [br]\n[2] - Output of the AD9510 (CLK69) [br]\n[3] - DAC Clock",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {
+            "offset": "0x00000040"
+          }
+        },
+        "CLK_ERR": {
+          "description": "Shows if the external clock frequency(CLK05) is equal to C_APP_FREQ[br]\n[Bit 0] - 1 if CLK05 frequency is not equal to C_APP_FREQ[br]\n[Bit 1] - 1 if MMCM for application clock is not locked[br]",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000050"
+          },
+          "representation": {
+            "width": 2
+          }
+        },
+        "SPI_DIV_SEL": {
+          "description": "Select which AD9510 to configure.[br]\nLeaving it 0 will make both AD8510 to get the SPI configurations.",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000054"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 2
+          }
+        },
+        "SPI_DIV_BUSY": {
+          "description": "AD9510 PLL chip SPI port is busy",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000058"
+          },
+          "representation": {
+            "width": 1
+          }
+        },
+        "APP_MMCM_PHASE_INC": {
+          "description": "Increment / Decrement phase offset of the APP MMCM to align FPGA fabric clock with ADC clocks. Writing 1 will increment the phase, writing 0 will decrement",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0000005c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "ADC_ENA": {
+          "description": "Enables all the ADCs",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000060"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "ADC_SWAP_CH": {
+          "description": "Swaps the dual ADC channels. Writing '1' to first bit will swap the Channel 0 and Channel 1 of the first ADC",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000064"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 5
+          }
+        },
+        "ADC_SWAP_OR_CH": {
+          "description": "Swaps the dual ADC channels Over-range indicator. Writing '1' to first bit will swap the Channel 0 Overrange and Channel 1 Overrange of the first ADC",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000068"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 5
+          }
+        },
+        "SPI_ADC_SEL": {
+          "description": "Choose which ADC to configure[br]\nWriting 0 will choose all ADCs for writing or ADC1 for reading[br]\nWriting 1 will choose ADC1[br]\nWriting 2 will choose ADC2[br]\nWriting 3 will choose ADC3[br]\nWriting 4 will choose ADC4[br]\nWriting 5 will choose ADC5[br]\nWriting 6 or 7 will choose none",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0000006c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 3
+          }
+        },
+        "SPI_ADC_BUSY": {
+          "description": "Shows if there is any SPI communication with any ADC",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00000070"
+          },
+          "representation": {
+            "width": 1
+          }
+        },
+        "ADC_DELAY": {
+          "description": "ADC sample delay",
+          "bytesPerElement": 4,
+          "numberOfElements": 10,
+          "address": {
+            "offset": "0x00000074"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 8
+          }
+        },
+        "ADC_IDELAY_INC": {
+          "description": "Increment / Decrement tap delay input. write '1' to increment and write '0' to decrement the tap delay of ADC's IDELAY",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0000009c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "ADC_IDELAY_SEL": {
+          "description": "Select which ADC-IDELAY will be changed by ADC_IDELAY_INC, each bit corresponds to an individual ADC with two channels",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000a0"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 5
+          }
+        },
+        "ADC_IDELAY_CNT": {
+          "description": "Reporting the dynamically switching value of the delay element on the ADC IDELAY primitives",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 5,
+          "address": {
+            "offset": "0x000000a4"
+          },
+          "representation": {
+            "width": 9
+          }
+        },
+        "DAC_ENA": {
+          "description": "register to enable DAC.[br]\n0 - disabled,[br]\n1 - enabled",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000b8"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "DAC_IDELAY_INC": {
+          "description": "Increment IDELAY value of the DAC.[br]\nWriting 1 will increment by 1 Writing 0 will decrement by 1",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000bc"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "DAC_IDELAY_CNT": {
+          "description": "Shows the current IDELAY value for the DAC",
+          "access": "RO",
+          "bytesPerElement": 2,
+          "address": {
+            "offset": "0x000000c0"
+          },
+          "representation": {
+            "width": 9
+          }
+        },
+        "DDR_CALIB_DONE": {
+          "description": "DDR4 Calibration Done signal from MIG",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000c4"
+          },
+          "representation": {
+            "width": 1
+          }
+        },
+        "BOOT_STATUS": {
+          "description": "Shows if a server/script has initialized the board or not. Used to understand if board is configured after recovery of PCIe link failure[br]\n0 - not initialized,[br]\n1 - initialized",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000c8"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "MGT_PLL_CONTROL": {
+          "description": "MGT reference clock PLL control register [br]\n0: start PLL configuration at rising edge [br]\n1: reset PLL fsm at rising edge [br]\n2: clear PLL interrupt at rising edge [br]\nNote: One-Hot (or all '0') entry should be used for this register",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000cc"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 3
+          }
+        },
+        "MGT_PLL_STATUS": {
+          "description": "MGT reference clock PLL status register [br]\n0: active high indicator for PLL configuration DONE [br]\n1: active high indicator for PLL I2C interface BUSY [br]\n2: active high indicator for sticky PLL interrupt",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000000d0"
+          },
+          "representation": {
+            "width": 3
+          }
+        },
+        "LLL_CONTROL": {
+          "description": "LLL control register",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {
+            "offset": "0x000000d4"
+          },
+          "access": "RW"
+        },
+        "LLL_STATUS": {
+          "description": "LLL status register",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {
+            "offset": "0x000000e4"
+          }
+        },
+        "AREA_MGT_PLL_CFG": {
+          "numberOfElements": 512,
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00000800"
+          },
+          "representation": {
+            "width": 24
+          }
+        },
+        "AREA_MGT_PLL": {
+          "numberOfElements": 256,
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00001000"
+          },
+          "representation": {
+            "width": 8
+          }
+        },
+        "FCM": {
+          "address": {
+            "offset": "0x00010000"
+          },
+          "children": {
+            "WRITE_BUF": {
+              "description": "Write to EEPROM buffer. Programmer script uses this buffer to write to EEPROM. EEPROM commands and data.",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00010000"
+              }
+            },
+            "READ_BUF": {
+              "description": "Read from EEPROM buffer. Programmer script uses this buffer to read from EEPROM. EEPROM commands and data.",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00011000"
+              }
+            },
+            "SPI_DIVIDER": {
+              "description": "Clock divider value for SPI interface. Default = 10",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00012000"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 16
+              }
+            },
+            "BYTES_TO_WRITE": {
+              "description": "Bytes to write to EEPROM from WRITE_BUF",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x0001200c"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 16
+              }
+            },
+            "BYTES_TO_READ": {
+              "description": "Bytes to read from EEPROM to READ_BUF",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00012010"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 16
+              }
+            },
+            "CONTROL": {
+              "description": "Control and status of the FSM. Used for handshaking with programmer software.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012014"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 8
+              }
+            },
+            "JTAG_TCK": {
+              "description": "JTAG lane Test Clock. Used by software JTAG player.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012018"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "JTAG_TMS": {
+              "description": "JTAG lane Test Mode Select. Used by software JTAG player.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0001201c"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "JTAG_TDI": {
+              "description": "JTAG lane Test Data In. Used by software JTAG player.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012020"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "JTAG_TDO": {
+              "description": "JTAG lane Test Data Out. Used by software JTAG player.",
+              "access": "RO",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012024"
+              },
+              "representation": {
+                "width": 1
+              }
+            },
+            "MAGIC": {
+              "description": "Magic number for module detection on the address space",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012038"
+              }
+            },
+            "REV_SWITCH": {
+              "description": "Trigger FPGA to boot from selected revision (REV_SEL). Reboot is triggered by writing 0x2eb0070",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x0001203c"
+              },
+              "access": "RW"
+            },
+            "REV_SEL": {
+              "description": "In multiboot select revision to boot from.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012040"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 2
+              }
+            },
+            "CRC_ERROR": {
+              "description": "FPGA configuration check CRC error. Provided by FRAME_ECC primitive.",
+              "access": "RO",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012044"
+              },
+              "representation": {
+                "width": 1
+              }
+            },
+            "CRC_ERROR_CNT": {
+              "description": "FPGA configuration check CRC errors counter.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012048"
+              }
+            },
+            "ECC_ERROR_CNT": {
+              "description": "FPGA configuration check ECC errors counter.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x0001204c"
+              }
+            },
+            "ECC_SYNDROME": {
+              "description": "FPGA configuration check ECC syndrome. Provided by FRAME_ECC primitive.",
+              "access": "RO",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00012060"
+              },
+              "representation": {
+                "width": 13
+              }
+            },
+            "ID": {
+              "description": "Module Identification Number",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012070"
+              }
+            },
+            "VERSION": {
+              "description": "Module Version Number",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012074"
+              },
+              "children": {
+                "changes": {
+                  "description": "",
+                  "representation": {
+                    "width": 8
+                  }
+                },
+                "patch": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 8,
+                    "width": 8
+                  }
+                },
+                "minor": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 16,
+                    "width": 8
+                  }
+                },
+                "major": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 8
+                  }
+                }
+              }
+            },
+            "ISR": {
+              "description": "Interrupt Status Register",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012078"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "IER": {
+              "description": "Interrupt Enable Register",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0001207c"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            }
+          }
+        },
+        "RTM": {
+          "description": "RTM DWC10 Module",
+          "address": {
+            "offset": "0x00012080"
+          },
+          "children": {
+            "ID": {
+              "description": "Module Identification Number",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012080"
+              }
+            },
+            "VERSION": {
+              "description": "Version of the Module",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00012084"
+              },
+              "children": {
+                "changes": {
+                  "description": "",
+                  "representation": {
+                    "width": 8
+                  }
+                },
+                "patch": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 8,
+                    "width": 8
+                  }
+                },
+                "minor": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 16,
+                    "width": 8
+                  }
+                },
+                "major": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 8
+                  }
+                }
+              }
+            },
+            "ISR": {
+              "description": "Interrupt Status Register",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012088"
+              },
+              "children": {
+                "att_done": {
+                  "description": "Attenuator I2C done interrupt",
+                  "representation": {
+                    "width": 1
+                  }
+                },
+                "att_error": {
+                  "description": "Attenuator I2C error interrupt",
+                  "representation": {
+                    "bitShift": 1,
+                    "width": 1
+                  }
+                }
+              }
+            },
+            "IER": {
+              "description": "Interrupt Enable Register",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0001208c"
+              },
+              "children": {
+                "att_done": {
+                  "description": "Enable Attenuator I2C done trigger",
+                  "representation": {
+                    "width": 1
+                  }
+                },
+                "att_error": {
+                  "description": "Enable Attenuator I2C error trigger",
+                  "representation": {
+                    "bitShift": 1,
+                    "width": 1
+                  }
+                }
+              }
+            },
+            "ATT_SEL": {
+              "description": "Attenuator channel select",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00012090"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 10
+              }
+            },
+            "ATT_VAL": {
+              "description": "Attenuator value for selected channels.[br]\nSetting this register initiates transaction.[br]\nAtteunation = (63 - value) / 2 dBm. [br]\nMin attenuation 0 dBm: value = 63, max attenuation 31.5 dBm: value = 0.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012094"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 6
+              }
+            },
+            "ATT_STATUS": {
+              "description": "Shows if there is I2C Communication with any attenuators or I2C error occured.[br]\nbit0: Active high indicator for ongoing transaction. Wait until 0 before issuing ATT_VAL change.[br]\nbit1: Active high indicator for error on last transaction.",
+              "access": "RO",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00012098"
+              },
+              "children": {
+                "busy": {
+                  "description": "",
+                  "representation": {
+                    "width": 1
+                  }
+                },
+                "error": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 1,
+                    "width": 1
+                  }
+                }
+              }
+            },
+            "ADC_LO": {
+              "description": "LO power detector readout.[br]\nReading this register initiates new conversion.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x0001209c"
+              },
+              "representation": {
+                "width": 25,
+                "isSigned": true
+              }
+            },
+            "ADC_TEMP": {
+              "description": "LO power detector temperature readout.[br]\nReading this register initiates new conversion.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x000120a0"
+              },
+              "representation": {
+                "width": 25,
+                "isSigned": true
+              }
+            },
+            "ATT_RESET": {
+              "description": "Reset for attenuator debug/error counters and MSB of readout registers",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x000120a4"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "ATT_DBG_CNT": {
+              "description": "Attenuator debug counters",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x000120a8"
+              },
+              "children": {
+                "busy_cnt": {
+                  "description": "",
+                  "representation": {
+                    "width": 24
+                  }
+                },
+                "val_str_actcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 4
+                  }
+                },
+                "sel_str_actcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 28,
+                    "width": 4
+                  }
+                }
+              }
+            },
+            "ATT_ERR_CNT": {
+              "description": "Attenuator error counters",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x000120ac"
+              },
+              "children": {
+                "reset_busy_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "width": 8
+                  }
+                },
+                "i2c_ack_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 8,
+                    "width": 8
+                  }
+                },
+                "val_busy_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 16,
+                    "width": 4
+                  }
+                },
+                "sel_busy_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 20,
+                    "width": 4
+                  }
+                },
+                "val_repeat_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 4
+                  }
+                },
+                "sel_repeat_errcnt": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 28,
+                    "width": 4
+                  }
+                }
+              }
+            },
+            "ATT_READOUT": {
+              "description": "Attenuator readout per channel:[br]\nMSB is set high when transaction is initiated using the lower 6 bits.[br]\nMSB is cleared if the first layer (I2C) of communication is succeeded.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "numberOfElements": 10,
+              "address": {
+                "offset": "0x000120b0"
+              },
+              "representation": {
+                "width": 7
+              }
+            }
+          }
+        },
+        "ISR": {
+          "description": "Interrupt Status Register",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000120d8"
+          },
+          "children": {
+            "fcm": {
+              "description": "FCM Module Trigger",
+              "representation": {
+                "width": 1
+              }
+            },
+            "rtm": {
+              "description": "RTM Module Trigger",
+              "representation": {
+                "bitShift": 1,
+                "width": 1
+              }
+            }
+          }
+        },
+        "IER": {
+          "description": "Interrupt Enable Register",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x000120dc"
+          },
+          "children": {
+            "fcm": {
+              "description": "FCM Module Trigger Enable",
+              "representation": {
+                "width": 1
+              }
+            },
+            "rtm": {
+              "description": "RTM Module Trigger Enable",
+              "representation": {
+                "bitShift": 1,
+                "width": 1
+              }
+            }
+          }
+        },
+        "AREA_SPI_DIV": {
+          "description": "AD9510 clock divider SPI registers memory map",
+          "address": {
+            "offset": "0x00012200"
+          },
+          "children": {
+            "spi_regs": {
+              "description": "Generic 8 bit SPI register",
+              "bytesPerElement": 4,
+              "numberOfElements": 91,
+              "address": {
+                "offset": "0x00012200"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 8
+              }
+            }
+          }
+        },
+        "AREA_SPI_ADC": {
+          "description": "AD9268 ADC SPI registers memory map",
+          "address": {
+            "offset": "0x00012800"
+          },
+          "children": {
+            "spi_regs": {
+              "description": "Generic 8 bit SPI register",
+              "bytesPerElement": 4,
+              "numberOfElements": 257,
+              "address": {
+                "offset": "0x00012800"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 8
+              }
+            }
+          }
+        }
+      }
+    },
+    "APP": {
+      "description": "Registers on application",
+      "address": {
+        "channel": 0,
+        "type": "IO",
+        "offset": "0x00800000"
+      },
+      "children": {
+        "ID": {
+          "description": "Module Identification Number",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00800000"
+          }
+        },
+        "VERSION": {
+          "description": "Module Version Number",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00800004"
+          },
+          "children": {
+            "changes": {
+              "description": "",
+              "representation": {
+                "width": 8
+              }
+            },
+            "patch": {
+              "description": "",
+              "representation": {
+                "bitShift": 8,
+                "width": 8
+              }
+            },
+            "minor": {
+              "description": "",
+              "representation": {
+                "bitShift": 16,
+                "width": 8
+              }
+            },
+            "major": {
+              "description": "",
+              "representation": {
+                "bitShift": 24,
+                "width": 8
+              }
+            }
+          }
+        },
+        "ISR": {
+          "description": "Interrupt Status Register",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00800008"
+          },
+          "children": {
+            "trigger": {
+              "description": "Report maint trigger intr.",
+              "representation": {
+                "width": 1
+              }
+            },
+            "daq": {
+              "description": "Report daq intr",
+              "representation": {
+                "bitShift": 1,
+                "width": 1
+              }
+            }
+          }
+        },
+        "IER": {
+          "description": "Interrupt Enable Register.",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0080000c"
+          },
+          "children": {
+            "trigger": {
+              "description": "Enable main trigger intr.",
+              "representation": {
+                "width": 1
+              }
+            },
+            "daq": {
+              "description": "Enable DAQ module intr.",
+              "representation": {
+                "bitShift": 1,
+                "width": 1
+              }
+            }
+          }
+        },
+        "ADC_OV_LATCHED": {
+          "description": "ADC Over Range Indicator (Latched to the DAQ Trigger so Software can see it)",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 10,
+          "address": {
+            "offset": "0x00800010"
+          },
+          "representation": {
+            "width": 1
+          }
+        },
+        "MLVDS_I": {
+          "description": "MLVDS input to the FPGA",
+          "access": "RO",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00800038"
+          },
+          "representation": {
+            "width": 8
+          }
+        },
+        "MLVDS_O": {
+          "description": "MLVDS output from the FPGA",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x0080003c"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 8
+          }
+        },
+        "MLVDS_OE": {
+          "description": "MLVDS Output Enable",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00800040"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 8
+          }
+        },
+        "DPM_MODE": {
+          "description": "Changes how DPM memory pointer reacts when trigger comes [br]\n0 -> Table gets played continously free running [br]\n1 -> Table gets played once and only when the trigger asserted from TIMING module (Channel 3)",
+          "bytesPerElement": 1,
+          "address": {
+            "offset": "0x00800044"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "FP_RJ45_OUT": {
+          "description": "Sets the Front Panel RJ45 Connector values of the SIS8300KU (Output)",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {
+            "offset": "0x00800048"
+          },
+          "access": "RW",
+          "representation": {
+            "width": 1
+          }
+        },
+        "FP_RJ45_IN": {
+          "description": "Reads the Front Panel RJ45 Connector values of the SIS8300KU (Input) WARNING: First differential pair might be used as clock input. Check assembly options",
+          "access": "RO",
+          "bytesPerElement": 4,
+          "numberOfElements": 4,
+          "address": {
+            "offset": "0x00800058"
+          },
+          "representation": {
+            "width": 1
+          }
+        },
+        "AREA_DAC_I": {
+          "numberOfElements": 1024,
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00801000"
+          }
+        },
+        "AREA_DAC_Q": {
+          "numberOfElements": 1024,
+          "bytesPerElement": 4,
+          "address": {
+            "offset": "0x00802000"
+          }
+        },
+        "TIMING": {
+          "description": "Address Map for the DESY Timing module",
+          "address": {
+            "offset": "0x00803000"
+          },
+          "children": {
+            "ID": {
+              "description": "Shows the Identification number for TIMING. TIMING configuration will be exposed here.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00803000"
+              }
+            },
+            "VERSION": {
+              "description": "Shows the Git Version of the TIMING module. (Dissected)",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00803004"
+              },
+              "children": {
+                "changes": {
+                  "description": "",
+                  "representation": {
+                    "width": 8
+                  }
+                },
+                "patch": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 8,
+                    "width": 8
+                  }
+                },
+                "minor": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 16,
+                    "width": 8
+                  }
+                },
+                "major": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 8
+                  }
+                }
+              }
+            },
+            "ISR": {
+              "description": "Interrupt Status Register.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00803008"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 4
+              }
+            },
+            "IER": {
+              "description": "Interrupt Enable Register.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0080300c"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 4
+              }
+            },
+            "ENABLE": {
+              "description": "Enables trigger channel output",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803010"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "SOURCE_SEL": {
+              "description": "Select the source for trigger generation.\n These numbers are application dependent.\n e.g. Single Cavity Regulation (7 Trigger channels with 8 MLVDS trigger inputs)\n 0: Use Application Clock\n 1: Manual Trigger using WORD_MANUAL_TRG\n 2: Use Backplane Port 17-R\n 3: Use Backplane Port 17-T\n 4: Use Backplane Port 18-R\n 5: Use Backplane Port 18-T\n 6: Use Backplane Port 19-R\n 7: Use Backplane Port 19-T\n 8: Use Backplane Port 20-R\n 9: Use Backplane Port 20-T\n10: Use Loopback Trigger Channel 0\n11: Use Loopback Trigger Channel 1\n12: Use Loopback Trigger Channel 2\n13: Use Loopback Trigger Channel 3\n14: Use Loopback Trigger Channel 4\n15: Use Loopback Trigger Channel 5\n16: Use Loopback Trigger Channel 6",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803020"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 8
+              }
+            },
+            "SYNC_SEL": {
+              "description": "Select synchronization input for the particular trigger channel\n0 ->  No synchronization (Free running)\n1 ->  Use Loopback Trigger Channel 0\n2 ->  Use Loopback Trigger Channel 1\n3 ->  Use Loopback Trigger Channel 2\n4 ->  Use Loopback Trigger Channel 3\n5 ->  Use Loopback Trigger Channel 4\n6 ->  Use Loopback Trigger Channel 5\n7 ->  Use Loopback Trigger Channel 6",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803030"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 8
+              }
+            },
+            "DIVIDER_VALUE": {
+              "description": "Divider value for the particular trigger channel. eg. Write 1 to get division by 2",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803040"
+              },
+              "access": "RW"
+            },
+            "TRIGGER_CNT": {
+              "description": "Counter for each generated trigger channel ( (!) It counts even if the output is disabled (!) )",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803050"
+              }
+            },
+            "EXT_TRIGGER_CNT": {
+              "description": "Counter for each external trigger coming into the Timing Module ( (!) Gets effected by DIVIDER_VALUE (!) )",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "numberOfElements": 8,
+              "address": {
+                "offset": "0x00803060"
+              }
+            },
+            "DELAY_ENABLE": {
+              "description": "Enables delaying a particular trigger output",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803080"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "DELAY_VALUE": {
+              "description": "Delay value for that particular trigger channel in clock cycles",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x00803090"
+              },
+              "access": "RW"
+            },
+            "MANUAL_TRG": {
+              "description": "Manually triggering a particular trigger channel. Writing 1 to a particular channel will trigger that channel once. (If the divider is set to 0 and SOURCE_SEL = 1)",
+              "bytesPerElement": 4,
+              "numberOfElements": 4,
+              "address": {
+                "offset": "0x008030a0"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            }
+          }
+        },
+        "DAQ": {
+          "description": "Address Map for the DAQ module",
+          "address": {
+            "offset": "0x00804000"
+          },
+          "children": {
+            "ID": {
+              "description": "Shows the Identification number for the DAQ. DAQ configuration will be exposed here.",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804000"
+              }
+            },
+            "VERSION": {
+              "description": "Shows the Git Version of the DAQ module. (Dissected)",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804004"
+              },
+              "children": {
+                "changes": {
+                  "description": "",
+                  "representation": {
+                    "width": 8
+                  }
+                },
+                "patch": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 8,
+                    "width": 8
+                  }
+                },
+                "minor": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 16,
+                    "width": 8
+                  }
+                },
+                "major": {
+                  "description": "",
+                  "representation": {
+                    "bitShift": 24,
+                    "width": 8
+                  }
+                }
+              }
+            },
+            "ISR": {
+              "description": "Interrupt Status Register.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00804008"
+              },
+              "children": {
+                "start": {
+                  "description": "Report DAQ region write start.",
+                  "representation": {
+                    "width": 1
+                  }
+                },
+                "done": {
+                  "description": "Report DAQ region write done.",
+                  "representation": {
+                    "bitShift": 1,
+                    "width": 1
+                  }
+                }
+              }
+            },
+            "IER": {
+              "description": "Interrupt Enable Register.",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0080400c"
+              },
+              "children": {
+                "start": {
+                  "description": "Enable write start irq.",
+                  "representation": {
+                    "width": 1
+                  }
+                },
+                "done": {
+                  "description": "Enable write done irq.",
+                  "representation": {
+                    "bitShift": 1,
+                    "width": 1
+                  }
+                }
+              }
+            },
+            "ENABLE": {
+              "description": "Enables the particular DAQ region to start sending AXI.4 Packages",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00804010"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "TAB_SEL": {
+              "description": "Choose which tab is connected to the region",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804014"
+              },
+              "access": "RW"
+            },
+            "STROBE_DIV": {
+              "description": "Choose which tab is connected to the region",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804018"
+              },
+              "access": "RW"
+            },
+            "STROBE_CNT": {
+              "description": "Counting the strobe per each region",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x0080401c"
+              }
+            },
+            "SAMPLES": {
+              "description": "Determines how many samples will be written on each trigger",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804020"
+              },
+              "access": "RW"
+            },
+            "DOUBLE_BUF_ENA": {
+              "description": "Enables double buffering feature for a region",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00804024"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "ACTIVE_BUF": {
+              "description": "Shows which buffer currently being written to by DAQ",
+              "access": "RO",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00804028"
+              },
+              "representation": {
+                "width": 1
+              }
+            },
+            "INACTIVE_BUF_ID": {
+              "description": "Shows the ID of the buffer which is not currently written by DAQ",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x0080402c"
+              }
+            },
+            "FIFO_STATUS": {
+              "description": "Counter counting on the state of Almost Full for the FIFOs. Indicator that subordinate is not accepting the AXI.4 Packages",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804030"
+              }
+            },
+            "SENT_BURST_CNT": {
+              "description": "Counts the number of bursts sent to the AXI.4 Subordinate",
+              "access": "RO",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804034"
+              }
+            },
+            "TRG_DELAY_VAL": {
+              "description": "Delay the DAQ trigger by number of clock cycles",
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00804038"
+              },
+              "access": "RW"
+            },
+            "TRG_DELAY_ENA": {
+              "description": "Enable the Delay the DAQ trigger",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x0080403c"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "TRG_CNT_BUF0": {
+              "description": "Number of trigger timestamps available for a buffer 0",
+              "access": "RO",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00804040"
+              },
+              "representation": {
+                "width": 16
+              }
+            },
+            "TRG_CNT_BUF1": {
+              "description": "Number of trigger timestamps available for a buffer 1",
+              "access": "RO",
+              "bytesPerElement": 2,
+              "address": {
+                "offset": "0x00804044"
+              },
+              "representation": {
+                "width": 16
+              }
+            },
+            "TIMESTAMP_RST": {
+              "description": "Resets the timestamp module for a given DAQ region",
+              "bytesPerElement": 1,
+              "address": {
+                "offset": "0x00804048"
+              },
+              "access": "RW",
+              "representation": {
+                "width": 1
+              }
+            },
+            "DAQ_TIMES_0": {
+              "description": "Timestamps for buffer start and triggers - DAQ region 0",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00805000"
+              }
+            },
+            "DAQ_TIMES_1": {
+              "description": "Timestamps for buffer start and triggers - DAQ region 1",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00806000"
+              }
+            },
+            "DAQ_TIMES_2": {
+              "description": "Timestamps for buffer start and triggers - DAQ region 2",
+              "numberOfElements": 1024,
+              "bytesPerElement": 4,
+              "address": {
+                "offset": "0x00807000"
+              }
+            }
+          }
+        }
+      }
+    },
+    "DAQ_MEM": {
+      "address": {
+        "channel": 0,
+        "type": "DMA",
+        "offset": "0x80000000"
+      },
+      "children": {
+        "DAQ_CTRL": {
+          "access": "RO",
+          "_triggeredByInterrupt": "APP.DAQ.done",
+          "numberOfElements": 16384,
+          "pitch": 32,
+          "address": {
+            "offset": "0x80000000"
+          },
+          "doubleBuffering": {
+            "secondaryBufferAddress": {
+              "offset": "0x80100000"
+            },
+            "enableRegister": "APP.DAQ.DOUBLE_BUF_ENA",
+            "readBufferRegister": "APP.DAQ.INACTIVE_BUF_ID",
+            "index": 0
+          },
+          "channels": {
+            "ADC_RAW_CH0": {
+              "offset": 0,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH1": {
+              "offset": 2,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH2": {
+              "offset": 4,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH3": {
+              "offset": 6,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH4": {
+              "offset": 8,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH5": {
+              "offset": 10,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH6": {
+              "offset": 12,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH7": {
+              "offset": 14,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH8": {
+              "offset": 16,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "ADC_RAW_CH9": {
+              "offset": 18,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "COUNTER_0": {
+              "offset": 20,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "COUNTER_1": {
+              "offset": 22,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "COUNTER_2": {
+              "offset": 24,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "COUNTER_3": {
+              "offset": 26,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "dac_out_i": {
+              "offset": 28,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            },
+            "dac_out_q": {
+              "offset": 30,
+              "bytesPerElement": 2,
+              "representation": {
+                "width": 16,
+                "isSigned": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
